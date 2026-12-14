@@ -6,7 +6,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { VideoMindShell } from './VideoMindShell'
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.unstubAllEnvs()
+})
 
 describe('VideoMindShell brand mark', () => {
   it('only exposes the demo badge in mock mode', () => {
